@@ -14,8 +14,8 @@ theme:
     # 自动切换亮/暗模式
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: indigo
+      primary: teal
+      accent: cyan
       toggle:
         icon: material/brightness-7
         name: 切换到暗色模式
