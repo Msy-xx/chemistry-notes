@@ -1,0 +1,93 @@
+site_name: xx的化学工作空间
+site_description: 化学实验笔记、文献库与ELN
+site_author: xx
+copyright: Copyright &copy; 2026 xx
+
+# 本地服务器配置
+dev_addr: 127.0.0.1:8080
+
+# 主题配置
+theme:
+  name: material
+  language: zh
+  palette:
+    # 自动切换亮/暗模式
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换到暗色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换到亮色模式
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+    - content.action.edit
+  icon:
+    logo: material/flask
+
+# 插件
+plugins:
+  - search:
+      lang: zh
+
+# 扩展
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+# 额外CSS
+extra_css:
+  - stylesheets/extra.css
+
+# 导航结构（自动生成，但可手动覆盖）
+# nav 部分留空，使用 literate-nav 或自动发现
+
+# 额外配置
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/openclaw
+  version:
+    provider: mike
+
+# 严格模式
+strict: false
+
+# 实时重载配置
+watch:
+  - docs/

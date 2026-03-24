@@ -1,0 +1,87 @@
+:root {
+  /* 化学主题色 */
+  --chem-primary: #009688;
+  --chem-accent: #00bcd4;
+  --chem-dark: #00695c;
+  --chem-light: #b2dfdb;
+}
+
+/* 自定义头部 */
+.md-header {
+  background: linear-gradient(135deg, var(--chem-primary) 0%, var(--chem-dark) 100%);
+}
+
+/* 导航栏 */
+.md-tabs {
+  background-color: var(--chem-dark);
+}
+
+/* 链接颜色 */
+.md-typeset a {
+  color: var(--chem-primary);
+}
+
+.md-typeset a:hover {
+  color: var(--chem-accent);
+}
+
+/* 代码块 */
+.md-typeset code {
+  background-color: var(--chem-light);
+  color: var(--chem-dark);
+}
+
+/* 表格 */
+.md-typeset table:not([class]) th {
+  background-color: var(--chem-primary);
+  color: white;
+}
+
+/* 警告框 */
+.md-typeset .admonition,
+.md-typeset details {
+  border-left-color: var(--chem-accent);
+}
+
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: var(--chem-accent);
+}
+
+/* 按钮 */
+.md-typeset .md-button {
+  background-color: var(--chem-primary);
+  border-color: var(--chem-primary);
+}
+
+.md-typeset .md-button:hover {
+  background-color: var(--chem-dark);
+  border-color: var(--chem-dark);
+}
+
+/* 搜索高亮 */
+.md-search-result .md-search-result__highlight {
+  color: var(--chem-accent);
+}
+
+/* 化学公式 */
+.md-typeset .arithmatex {
+  font-size: 1.1em;
+}
+
+/* 自定义化学信息框 */
+.md-typeset .chem-info {
+  background-color: var(--chem-light);
+  border-left: 4px solid var(--chem-primary);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* 实验记录样式 */
+.md-typeset .experiment-header {
+  background: linear-gradient(90deg, var(--chem-light) 0%, transparent 100%);
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--chem-primary);
+  margin: 1rem 0;
+}
