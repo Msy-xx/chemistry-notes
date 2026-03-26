@@ -1,0 +1,44 @@
+{
+  "title": "Anti-Friedel–Crafts alkylation via electron donor–acceptor photoinitiation",
+  "title_cn": "通过电子供体-受体光引发的反Friedel-Crafts烷基化反应",
+  "authors": ["David M. Vahey", "Manting Mu", "Shannon A. Bonke", "Timo Sommer", "Prithvi Vangal", "Carl Mallia", "Max Garcia-Melchor", "Erwin Reisner"],
+  "journal": "Nature Synthesis",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "doi": "10.1038/s44160-026-00994-w",
+  "url": "https://www.nature.com/articles/s44160-026-00994-w",
+  "type": "Article",
+  "corresponding_authors": ["Max Garcia-Melchor", "Erwin Reisner"],
+  "institution": "剑桥大学 / 都柏林三一学院",
+  "keywords": [
+    "反Friedel-Crafts",
+    "电子供体-受体复合物",
+    "光引发",
+    "自由基阴离子自催化",
+    "缺电子芳烃",
+    "C-H烷基化",
+    "无金属催化"
+  ],
+  "reaction_types": [
+    "C-H官能化",
+    "自由基烷基化",
+    "光催化"
+  ],
+  "substrates": ["缺电子芳烃", "Redox Active Ester (RAE)"],
+  "catalysts": ["DABCO", "Cs₂CO₃ (辅助碱)"],
+  "conditions": {
+    "temperature": "25°C",
+    "solvent": "DMSO",
+    "light_source": "蓝光LED (447 nm)",
+    "time": "16h"
+  },
+  "status": "已精读",
+  "added_date": "2026-03-23",
+  "notes": "源于一次'失败'的控制实验发现。首次实现缺电子芳烃的选择性烷基化，自由基阴离子自催化机制。",
+  "files": {
+    "markdown": "通过电子供体-受体光引发的反friedel - crafts烷基化反应.md",
+    "pdf": "通过电子供体-受体光引发的反friedel - crafts烷基化反应.pdf"
+  }
+}

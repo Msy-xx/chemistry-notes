@@ -1,0 +1,43 @@
+{
+  "title": "Direct Deoxyarylation of Non-Activated Alcohols",
+  "title_cn": "非活化醇的直接脱氧芳基化反应",
+  "authors": ["Qiumei Pan", "Ruoxi Yu", "Zihan Cai", "Yuegang Chen"],
+  "journal": "Angewandte Chemie International Edition",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "pages": "e202520148",
+  "doi": "10.1002/anie.202520148",
+  "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.202520148",
+  "type": "Article",
+  "corresponding_authors": ["Yuegang Chen"],
+  "institution": "浙江理工大学",
+  "keywords": [
+    "脱氧芳基化",
+    "非活化醇",
+    "镍催化",
+    "光催化",
+    "二苯基硼自由基",
+    "C-O键活化"
+  ],
+  "reaction_types": [
+    "脱氧偶联",
+    "C-C偶联",
+    "光催化"
+  ],
+  "substrates": ["伯醇", "仲醇", "叔醇", "芳基溴"],
+  "catalysts": ["Ni(hfacac)₂", "4-CzIPN"],
+  "conditions": {
+    "temperature": "25°C",
+    "solvent": "DCE",
+    "light_source": "400 nm LED",
+    "time": "4h"
+  },
+  "status": "已精读",
+  "added_date": "2026-03-23",
+  "notes": "首次实现非活化醇的直接脱氧芳基化，无需预活化。使用二苯基硼自由基活化C-O键，镍催化偶联。",
+  "files": {
+    "markdown": "非活化醇的直接脱氧芳基化反应.md",
+    "pdf": "非活化醇的直接脱氧芳基化反应.pdf"
+  }
+}
