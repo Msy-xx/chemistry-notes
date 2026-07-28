@@ -1,0 +1,83 @@
+[
+  {
+    "id": "dd1d5b4a-ed2f-4d63-9104-0ffbb629fbdb",
+    "title": "EXP-2026-001",
+    "purpose": "伯醇选择性对甲苯磺酰化，将底物CAS 1802150-04-4的末端伯醇转化为对甲苯磺酸酯",
+    "project": "磺酰化方法学",
+    "date": "2026-06-04",
+    "reagents": [
+      {
+        "name": "3-[[(2S)-2-hydroxy-3-(phenylmethoxy)propyl](phenylmethyl)amino)]propan-1-ol",
+        "use": "底物",
+        "cas": "1802150-04-4",
+        "batch": "Lot-240301",
+        "mw": "329.43",
+        "eq": "1.0",
+        "amount": "329 mg, 1.0 mmol",
+        "source": "库存",
+        "note": "含游离胺和仲醇"
+      },
+      {
+        "name": "Ts-Imidazole",
+        "use": "试剂",
+        "cas": "",
+        "batch": "Lot-240215",
+        "mw": "222.26",
+        "eq": "1.1",
+        "amount": "244 mg, 1.1 mmol",
+        "source": "采购",
+        "note": "注意控制当量"
+      },
+      {
+        "name": "DMAP",
+        "use": "催化剂",
+        "cas": "1122-58-3",
+        "batch": "Lot-231015",
+        "mw": "122.17",
+        "eq": "0.2",
+        "amount": "24 mg, 0.2 mmol",
+        "source": "库存",
+        "note": ""
+      },
+      {
+        "name": "无水DCM",
+        "use": "溶剂",
+        "cas": "75-09-2",
+        "batch": "",
+        "mw": "84.93",
+        "eq": "—",
+        "amount": "5 mL",
+        "source": "库存",
+        "note": "分子筛干燥"
+      }
+    ],
+    "steps": [
+      {
+        "num": "1",
+        "action": "干燥反应瓶，充氮气",
+        "observation": "无明显现象"
+      },
+      {
+        "num": "2",
+        "action": "加入底物、DMAP、无水DCM，冰水浴降温至0°C",
+        "observation": "反应液由无色转为淡黄色"
+      },
+      {
+        "num": "3",
+        "action": "一次性加入Ts-Imidazole，0°C搅拌30min后升至室温",
+        "observation": "TLC显示原料点(Rf 0.2)消失，新产物点(Rf 0.5)生成"
+      },
+      {
+        "num": "4",
+        "action": "后处理：DCM稀释→饱和NH4Cl洗→水→Na2SO4干燥→浓缩→柱层析",
+        "observation": "未观察到仲醇或胺磺酰化副产物"
+      }
+    ],
+    "results": "产物收率预期70-85%\n产物为无色至淡黄色油状物\n纯化条件：DCM/MeOH/Et3N梯度洗脱",
+    "notes": "Ts-Imidazole当量控制是关键，不超过1.1 eq\n伯醇选择性优于游离胺\n后处理无需额外缚酸剂",
+    "images": [],
+    "pdfs": [],
+    "created_at": "2026-06-04T23:50:10.038263",
+    "updated_at": "2026-06-04T23:50:10.038268"
+  }
+]

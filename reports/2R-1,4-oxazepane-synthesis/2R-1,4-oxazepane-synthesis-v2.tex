@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Noto Sans Mono CJK SC}
+\usepackage{chemfig}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\geometry{margin=2.5cm}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{化学实验助手 xx}
+\lhead{2-取代-1,4-氧氮杂环庚烷合成方案}
+\rfoot{第 \thepage\ 页}
+\setlength{\headheight}{14pt}
+
+\definecolor{oxred}{RGB}{200,50,50}
+\definecolor{nxblue}{RGB}{50,50,200}
+\definecolor{yieldgreen}{RGB}{46,125,50}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 2-取代-1,4-氧氮杂环庚烷合成方案}\\[6pt]
+{\large 基于 Boc 保护策略的分子内 Williamson 醚合成法}\\[4pt]
+{\small 作者：化学实验助手 xx \quad 日期：2026-06-22}
+\end{center}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\section*{一、目标化合物}
+
+\textbf{结构：}2-R-1,4-oxazepane（2-取代-1,4-氧氮杂环庚烷）
+
+\begin{center}
+\chemfig{*7(-O-(-R)--N(-Boc)---)}
+\end{center}
+
+\textbf{结构特征：}
+\begin{itemize}
+  \item 七元饱和杂环（1,4-oxazepane 骨架）
+  \item 2 位含手性中心（R 取代基）
+  \item 氮原子位于 4 位，氧原子位于 1 位
+\end{itemize}
+
+\textbf{合成策略：}三步法（Boc 保护 $\rightarrow$ KOtBu 关环 $\rightarrow$ 酸性脱保护）
+
+\section*{二、起始底物的制备}
+
+\subsection*{底物 A 结构}
+
+\begin{center}
+\chemfig{HO-CH(-R)-CH_2-NH-CH_2-CH_2-CH_2-Br}
+\qquad \textbf{(A)}
+\end{center}
+
+\subsection*{制备方法}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{原料} & \textbf{用量/当量} & \textbf{备注} \\
+\midrule
+手性 2-氨基-1-丙醇 & 5--10 当量（大过量） & 提供手性中心 \\
+1,3-二溴丙烷 & 1.0 当量 & 缓慢滴加，注射泵控制 \\
+K$_2$CO$_3$ 或 Et$_3$N & 2.0 当量 & 缚酸剂 \\
+溶剂 & CH$_3$CN 或 DMF & --- \\
+温度 & 0$^\circ$C $\rightarrow$ 室温 & --- \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\noindent\fbox{\parbox{0.95\textwidth}{%
+\textbf{关键原理：}始终维持二溴丙烷低浓度，优先与大量存在的伯胺反应，避免过度双烷基化。%
+}}
+
+\section*{三、Step 1：Boc 保护氨基}
+
+\begin{center}
+\chemfig{HO-CH(-R)-CH_2-NH-CH_2-CH_2-CH_2-Br}
+\quad + \quad
+\chemfig{(Boc)_2O}
+\end{center}
+
+\vspace{0.3em}
+\begin{center}
+$\xrightarrow{\text{NaHCO}_3\text{, MeCN/H}_2\text{O}}$
+\end{center}
+\vspace{0.3em}
+
+\begin{center}
+\chemfig{HO-CH(-R)-CH_2-N(-Boc)-CH_2-CH_2-CH_2-Br}
+\qquad \textbf{(B)}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{参数} & \textbf{条件} \\
+\midrule
+底物 (A) & 1.0 当量 \\
+(Boc)$_2$O & 1.2--1.5 当量 \\
+碱 & NaHCO$_3$ (2.0 当量) 或 Et$_3$N (1.5 当量) \\
+溶剂 & MeCN/H$_2$O (4:1, v/v) 或 DCM \\
+温度 & 0$^\circ$C $\rightarrow$ 室温 \\
+时间 & 2--4 小时 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\noindent\fbox{\parbox{0.95\textwidth}{%
+\textbf{关键控制点：}不用强碱（NaH、NaOH），避免溴代烷发生消除或副反应。NaHCO$_3$ 水溶液体系最温和，反应结束直接分液，有机相干燥浓缩即可。%
+}}
+
+\vspace{0.5em}
+\noindent\textbf{预期收率：}{\color{yieldgreen}\textbf{90--95\%}}
+
+\section*{四、Step 2：KOtBu 分子内关环（Williamson 醚合成）}
+
+\begin{center}
+\chemfig{HO-CH(-R)-CH_2-N(-Boc)-CH_2-CH_2-CH_2-Br}
+\qquad \textbf{(B)}
+\end{center}
+
+\vspace{0.3em}
+\begin{center}
+$\xrightarrow[\text{THF, }<\text{0.02 M}]{\text{KOtBu (1.5 eq)}}$
+\end{center}
+\vspace{0.3em}
+
+\begin{center}
+\chemfig{*7(-O-(-R)--N(-Boc)---)}
+\qquad \textbf{(C)}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{参数} & \textbf{条件} \\
+\midrule
+底物 (B) & 1.0 当量 \\
+KOtBu & 1.5 当量 \\
+溶剂 & 无水 THF \\
+\textbf{底物浓度} & \textbf{0.005--0.01 M（高稀释，强制要求）} \\
+温度 & 0$^\circ$C 加碱，升至室温或 50--60$^\circ$C \\
+时间 & 2--6 小时 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\noindent\fbox{\parbox{0.95\textwidth}{%
+\textbf{浓度控制是最关键因素：}必须 $<$ 0.02 M，否则分子间醚化占主导。若不方便大量溶剂，可用注射泵将底物 (B) 的 THF 溶液（0.1 M）缓慢滴加到 0$^\circ$C 的 KOtBu/THF 中。%
+}}
+
+\vspace{0.5em}
+
+\noindent\textbf{副产物监控：}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{副产物} & \textbf{来源} & \textbf{极性特征} \\
+\midrule
+消除产物（烯丙基醚） & E2 消除 HBr & 略低于目标产物 \\
+分子间二聚 & 浓度过高导致 & 略高于目标产物 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\noindent\textbf{预期收率：}{\color{yieldgreen}\textbf{55--70\%}}（七元环本身熵减大，此收率属正常范围）
+
+\section*{五、Step 3：Boc 脱保护}
+
+\begin{center}
+\chemfig{*7(-O-(-R)--N(-Boc)---)}
+\qquad \textbf{(C)}
+\end{center}
+
+\vspace{0.3em}
+\begin{center}
+$\xrightarrow{\text{TFA/DCM (1:1) 或 4 M HCl/dioxane}}$
+\end{center}
+\vspace{0.3em}
+
+\begin{center}
+\chemfig{*7(-O-(-R)--NH---)}
+\qquad \textbf{2-R-1,4-oxazepane（游离胺）}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{参数} & \textbf{条件} \\
+\midrule
+底物 (C) & 1.0 当量 \\
+脱保护试剂 & 4 M HCl/dioxane（5--10 当量）或 TFA/DCM (1:1) \\
+温度 & 0$^\circ$C $\rightarrow$ 室温 \\
+时间 & 1--3 小时（HCl）；30 分钟--1 小时（TFA） \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\noindent\fbox{\parbox{0.95\textwidth}{%
+\textbf{后处理要点：}反应结束后浓缩，加 Et$_2$O 或 EtOAc，用饱和 Na$_2$CO$_3$ 或 NaOH 调 pH $>$ 10，有机相萃取干燥。若产物水溶性大，用饱和 NaHCO$_3$ 洗至中性后快速柱层析。%
+}}
+
+\vspace{0.5em}
+\noindent\textbf{预期收率：}{\color{yieldgreen}\textbf{90--95\%}}
+
+\section*{六、总路线汇总}
+
+\begin{tabular}{cllc}
+\toprule
+\textbf{步骤} & \textbf{反应} & \textbf{关键试剂/条件} & \textbf{收率} \\
+\midrule
+Step 1 & Boc 保护 & (Boc)$_2$O, NaHCO$_3$, MeCN/H$_2$O & {\color{yieldgreen}\textbf{90--95\%}} \\
+Step 2 & 分子内 Williamson 醚合成 & KOtBu (1.5 eq), THF, $<$0.02 M & {\color{yieldgreen}\textbf{55--70\%}} \\
+Step 3 & Boc 脱保护 & TFA/DCM 或 HCl/dioxane & {\color{yieldgreen}\textbf{90--95\%}} \\
+\midrule
+\multicolumn{3}{l}{\textbf{三步总收率}} & {\color{yieldgreen}\textbf{45--60\%}} \\
+\bottomrule
+\end{tabular}
+
+\section*{七、条件对比：Boc/KOtBu vs NaH 路线}
+
+\begin{tabular}{p{3cm}p{5cm}p{5cm}}
+\toprule
+\textbf{项目} & \textbf{NaH 路线（游离胺）} & \textbf{Boc/KOtBu 路线} \\
+\midrule
+操作安全 & 需无水无氧，NaH 易燃 & KOtBu 稳定，常规操作 \\
+步骤数 & 一步关环 & 三步 \\
+总收率 & 可能略高（省了两步损耗） & 略低，但可预测 \\
+放大友好度 & 一般（NaH 放热） & 好（KTBu 安全可控） \\
+官能团兼容性 & 苛刻 & 温和（对酯、酰胺等更友好） \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\noindent\fbox{\parbox{0.95\textwidth}{%
+\textbf{结论：}若后续还要在 R 位或环上引入其他敏感基团（酯、缩醛、硅醚等），\textbf{Boc 路线是更稳妥的起手式}。%
+}}
+
+\section*{八、立体化学说明}
+
+\begin{itemize}
+  \item 起始原料为 \textbf{手性 2-氨基-1-丙醇}（或对应手性 $\alpha$-氨基醇）
+  \item 2 位手性中心在 \textbf{Step 1 和 Step 2 中完全保留}
+  \item SN2 反应发生在链的远端（CH$_2$-Br），不涉及手性中心
+  \item 最终产物构型与起始原料一致
+\end{itemize}
+
+\section*{九、试剂清单}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{试剂} & \textbf{用途} & \textbf{备注} \\
+\midrule
+手性 2-氨基-1-丙醇 & 起始原料 & 或对应手性 $\alpha$-氨基醇 \\
+1,3-二溴丙烷 & 烷基化试剂 & 控制 1:1 当量 \\
+(Boc)$_2$O & 胺保护 & 1.2--1.5 当量 \\
+NaHCO$_3$ & 缚酸剂 & 温和 \\
+KOtBu & 关环碱 & 1.5 当量 \\
+无水 THF & 关环溶剂 & 需干燥 \\
+TFA 或 4 M HCl/dioxane & 脱保护 & 室温即可 \\
+EtOAc / hexanes & 柱层析 & 梯度洗脱 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2em}
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[4pt]
+{\small 文档生成时间：2026-06-22 \quad | \quad 合成方案基于 Boc 保护策略的分子内 Williamson 醚合成法}
+\end{center}
+
+\end{document}

@@ -1,0 +1,44 @@
+{
+  "title": "EXP-2024-001",
+  "project": "化合物A合成",
+  "purpose": "通过 Suzuki 偶联反应合成目标化合物",
+  "date": "2024-03-15",
+  "reagents": [
+    {
+      "name": "4-溴苯甲酸",
+      "use": "底物",
+      "cas": "586-75-4",
+      "batch": "B20240301",
+      "mw": "201.04",
+      "eq": "1.0",
+      "amount": "500 mg",
+      "source": "Sigma-Aldrich",
+      "note": "白色固体"
+    },
+    {
+      "name": "苯基硼酸",
+      "use": "试剂",
+      "cas": "98-80-6",
+      "batch": "B20240215",
+      "mw": "121.93",
+      "eq": "1.2",
+      "amount": "300 mg",
+      "source": "Sigma-Aldrich",
+      "note": "粉末"
+    }
+  ],
+  "steps": [
+    {
+      "num": "1",
+      "action": "将 4-溴苯甲酸加入反应瓶",
+      "observation": "白色固体逐渐溶解"
+    },
+    {
+      "num": "2",
+      "action": "加入苯基硼酸和催化剂",
+      "observation": "溶液变黄，有放热现象"
+    }
+  ],
+  "results": "产率 85%，纯度 >95%",
+  "notes": "反应温度需严格控制"
+}

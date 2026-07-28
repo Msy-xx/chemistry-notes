@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Lab Notebook</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>化学实验记录本</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="搜索实验记录..." class="search-box">
+                <button onclick="showCreateForm()" class="btn-primary">+ 新建实验记录</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalCount">0</span>
+                        <span class="stat-label">总记录</span>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h3>按项目筛选</h3>
+                    <div id="projectFilter" class="project-list"></div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div id="recordList" class="record-list"></div>
+                <div id="recordDetail" class="record-detail hidden"></div>
+                <div id="recordForm" class="record-form hidden">
+                    <h2 id="formTitle">新建实验记录</h2>
+                    <form id="experimentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>实验编号</label>
+                                <input type="text" id="title" required placeholder="例如：EXP-2024-001">
+                            </div>
+                            <div class="form-group">
+                                <label>所属项目</label>
+                                <input type="text" id="project" placeholder="例如：项目X-2024">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>实验目的</label>
+                            <textarea id="purpose" rows="2" placeholder="实验要达成的目标"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>实验日期</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>反应条件</label>
+                            <div class="reagent-table-wrapper">
+                                <table class="reagent-table" id="reagentTable">
+                                    <thead>
+                                        <tr>
+                                            <th>名称</th>
+                                            <th>用途</th>
+                                            <th>CAS号</th>
+                                            <th>批号</th>
+                                            <th>分子量</th>
+                                            <th>当量</th>
+                                            <th>投料量</th>
+                                            <th>来源</th>
+                                            <th>备注</th>
+                                            <th style="width:40px"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reagentTableBody">
+                                        <tr class="reagent-row">
+                                            <td><input type="text" class="reagent-name" placeholder="名称"></td>
+                                            <td><input type="text" class="reagent-use" placeholder="底物/试剂/溶剂"></td>
+                                            <td><input type="text" class="reagent-cas" placeholder="CAS号"></td>
+                                            <td><input type="text" class="reagent-batch" placeholder="批号"></td>
+                                            <td><input type="text" class="reagent-mw" placeholder="g/mol"></td>
+                                            <td><input type="text" class="reagent-eq" placeholder="eq"></td>
+                                            <td><input type="text" class="reagent-amount" placeholder="mg/mL"></td>
+                                            <td><input type="text" class="reagent-source" placeholder="来源"></td>
+                                            <td><input type="text" class="reagent-note" placeholder="备注"></td>
+                                            <td><button type="button" class="btn-del-row" onclick="deleteReagentRow(this)">×</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <button type="button" class="btn-add-row" onclick="addReagentRow()">+ 添加一行</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>实验步骤与现象</label>
+                            <div class="step-table-wrapper">
+                                <table class="step-table" id="stepTable">
+                                    <thead>
+                                        <tr>
+                                            <th>步骤</th>
+                                            <th>操作内容</th>
+                                            <th>观察现象</th>
+                                            <th style="width:40px"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="stepTableBody">
+                                        <tr class="step-row">
+                                            <td><input type="text" class="step-num" placeholder="1"></td>
+                                            <td><input type="text" class="step-action" placeholder="操作"></td>
+                                            <td><input type="text" class="step-observation" placeholder="观察到的现象"></td>
+                                            <td><button type="button" class="btn-del-row" onclick="deleteStepRow(this)">×</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <button type="button" class="btn-add-row" onclick="addStepRow()">+ 添加步骤</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>结果与分析</label>
+                            <textarea id="results" rows="3" placeholder="产率、纯度、结论"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>备注</label>
+                            <textarea id="notes" rows="2" placeholder="任何额外信息"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">保存</button>
+                            <button type="button" onclick="hideForm()" class="btn-secondary">取消</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

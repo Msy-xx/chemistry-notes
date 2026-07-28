@@ -2,21 +2,15 @@
 
 _Learn about the person you're helping. Update this as you go._
 
-- **Name:** 
-- **What to call them:** 
+- **Name:**
+- **What to call them:**
 - **Pronouns:** _(optional)_
-- **Timezone:** 
+- **Timezone:**
 - **Notes:**
 
-## 专业背景
+## Context
 
-**领域：** 化学相关研究/工作
-
-**使用场景：**
-- 化学知识学习总结
-- 实验方案设计
-- 实验数据记录与分析
-- 实验方案优化建议
+_(What do they care about? What projects are they working on? What annoys them? What makes them laugh? Build this over time.)_
 
 ---
 

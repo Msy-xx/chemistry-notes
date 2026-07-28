@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border);
+        }
+        header h1 { font-size: 1.8rem; color: var(--primary); }
+        .main-layout { display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+        .sidebar {
+            background: var(--card); border-radius: 12px; padding: 16px;
+            box-shadow: var(--shadow); height: fit-content; position: sticky; top: 20px;
+        }
+        .stats { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .stat-item { display: flex; flex-direction: column; align-items: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 0.875rem; color: var(--text-secondary); }
+        .filter-section h3 {
+            font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 12px;
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .project-list { display: flex; flex-direction: column; gap: 4px; }
+        .project-item {
+            padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.875rem; transition: all 0.2s;
+        }
+        .project-item:hover { background: #eff6ff; color: var(--primary); }
+        .no-projects { font-size: 0.875rem; color: var(--text-secondary); font-style: italic; }
+        .record-list { display: flex; flex-direction: column; gap: 12px; }
+        .empty-state {
+            text-align: center; padding: 60px 20px; color: var(--text-secondary); font-size: 1.1rem;
+        }
+        .record-card {
+            background: var(--card); border-radius: 12px; padding: 16px 20px;
+            box-shadow: var(--shadow); cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
+        }
+        .record-card:hover { box-shadow: var(--shadow-lg); border-color: var(--primary); transform: translateY(-1px); }
+        .record-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px; }
+        .record-title { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+        .record-date { font-size: 0.875rem; color: var(--text-secondary); white-space: nowrap; }
+        .record-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+        .project-tag {
+            background: #eff6ff; color: var(--primary); padding: 2px 10px;
+            border-radius: 12px; font-size: 0.75rem; font-weight: 500;
+        }
+        .file-count { font-size: 0.75rem; color: var(--text-secondary); }
+        .record-preview { font-size: 0.875rem; color: var(--text-secondary); }
+        .preview-line { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .record-detail {
+            background: var(--card); border-radius: 12px; padding: 24px; box-shadow: var(--shadow);
+        }
+        .detail-header {
+            display: flex; justify-content: space-between; align-items: start;
+            margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+        }
+        .detail-title-section h2 { font-size: 1.5rem; margin-bottom: 8px; }
+        .detail-meta { display: flex; gap: 12px; align-items: center; }
+        .detail-date { color: var(--text-secondary); font-size: 0.875rem; }
+        .detail-project {
+            background: #eff6ff; color: var(--primary); padding: 2px 10px;
+            border-radius: 12px; font-size: 0.75rem; font-weight: 500;
+        }
+        .detail-actions { display: flex; gap: 8px; }
+        .detail-content { display: flex; flex-direction: column; gap: 20px; margin-bottom: 24px; }
+        .detail-section h3 {
+            font-size: 1rem; color: var(--text-secondary); margin-bottom: 8px;
+            padding-bottom: 4px; border-bottom: 1px solid var(--border);
+        }
+        .detail-text { font-size: 0.95rem; line-height: 1.7; white-space: pre-wrap; }
+        .detail-text .empty { color: var(--text-secondary); font-style: italic; }
+        .reagent-table-wrapper { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+        .reagent-table {
+            width: 100%; border-collapse: collapse; font-size: 0.875rem;
+        }
+        .reagent-table th {
+            background: var(--bg); padding: 10px 8px; text-align: left; font-weight: 500;
+            color: var(--text-secondary); border-bottom: 1px solid var(--border);
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+        }
+        .reagent-table td { padding: 8px; border-bottom: 1px solid var(--border); }
+        .reagent-table td input {
+            width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px;
+            font-size: 0.875rem; outline: none; min-width: 60px;
+        }
+        .reagent-table td input:focus { border-color: var(--primary); }
+        .btn-del-row {
+            background: none; border: none; color: var(--text-secondary); font-size: 1.2rem;
+            cursor: pointer; padding: 2px 6px; border-radius: 4px; transition: all 0.2s;
+        }
+        .btn-del-row:hover { color: var(--danger); background: #fef2f2; }
+        .btn-add-row {
+            background: var(--bg); color: var(--primary); border: 1px solid var(--primary);
+            padding: 8px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+            cursor: pointer; transition: all 0.2s; margin-top: 8px;
+        }
+        .btn-add-row:hover { background: var(--primary); color: white; }
+        .reagent-table-view {
+            width: 100%; border-collapse: collapse; font-size: 0.875rem;
+            border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+        }
+        .reagent-table-view th, .reagent-table-view td {
+            padding: 10px 10px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.875rem;
+        }
+        .reagent-table-view tr:last-child td { border-bottom: none; }
+        .reagent-table-view tr:hover { background: #f8fafc; }
+        .detail-purpose { font-size: 0.95rem; color: var(--text-secondary); margin-top: 4px; }
+        .step-table-wrapper { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+        .step-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+        .step-table th {
+            background: var(--bg); padding: 10px 8px; text-align: left; font-weight: 500;
+            color: var(--text-secondary); border-bottom: 1px solid var(--border);
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .step-table td { padding: 8px; border-bottom: 1px solid var(--border); }
+        .step-table td input {
+            width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 0.875rem; outline: none;
+        }
+        .step-table td input:focus { border-color: var(--primary); }
+        .step-table-view {
+            width: 100%; border-collapse: collapse; font-size: 0.875rem;
+            border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+        }
+        .step-table-view th, .step-table-view td {
+            padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.875rem;
+        }
+        .step-table-view th {
+            background: var(--bg); font-weight: 500; color: var(--text-secondary);
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .step-table-view tr:last-child td { border-bottom: none; }
+        .step-table-view tr:hover { background: #f8fafc; }
+        .record-form {
+            background: var(--card); border-radius: 12px; padding: 24px; box-shadow: var(--shadow);
+        }
+        .record-form h2 { margin-bottom: 20px; font-size: 1.3rem; }
+        .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block; font-size: 0.875rem; font-weight: 500;
+            color: var(--text-secondary); margin-bottom: 6px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 14px; font-family: inherit; outline: none; transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-actions { display: flex; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+        .upload-section { margin-bottom: 24px; }
+        .upload-section h3 { font-size: 1rem; margin-bottom: 12px; }
+        .upload-zone {
+            border: 2px dashed var(--border); border-radius: 12px; padding: 32px;
+            text-align: center; transition: all 0.2s; background: var(--bg);
+        }
+        .upload-zone.dragover { border-color: var(--primary); background: #eff6ff; }
+        .upload-hint p { color: var(--text-secondary); margin-bottom: 4px; }
+        .upload-sub { font-size: 0.875rem; }
+        .attachments { display: flex; flex-direction: column; gap: 20px; }
+        .attachment-group h4 {
+            font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 12px;
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .image-item {
+            position: relative; border-radius: 8px; overflow: hidden;
+            box-shadow: var(--shadow); background: var(--bg);
+        }
+        .image-item img {
+            width: 100%; height: 160px; object-fit: cover; cursor: pointer; transition: transform 0.2s;
+        }
+        .image-item img:hover { transform: scale(1.02); }
+        .image-name {
+            padding: 8px 10px; font-size: 0.75rem; color: var(--text-secondary);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .pdf-list { display: flex; flex-direction: column; gap: 8px; }
+        .pdf-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            background: var(--bg); border-radius: 8px; border: 1px solid var(--border);
+        }
+        .pdf-icon {
+            width: 40px; height: 40px; background: var(--danger); color: white;
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 700;
+        }
+        .pdf-info { flex: 1; display: flex; align-items: center; gap: 12px; }
+        .pdf-name { font-size: 0.875rem; color: var(--text); }
+        .pdf-view {
+            color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+        }
+        .pdf-view:hover { text-decoration: underline; }
+        .file-delete {
+            background: none; border: none; color: var(--text-secondary); font-size: 1.2rem;
+            cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: all 0.2s;
+        }
+        .file-delete:hover { color: var(--danger); background: #fef2f2; }
+        .upload-desc { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+        .upload-desc label { font-size: 0.875rem; color: var(--text-secondary); white-space: nowrap; }
+        .upload-desc input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; }
+        .upload-desc input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .file-desc { font-size: 0.75rem; color: var(--primary); margin-top: 2px; font-weight: 500; }
+        .hidden { display: none !important; }
+        @media (max-width: 768px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .form-row { grid-template-columns: 1fr; }
+            .header-actions { flex-direction: column; align-items: stretch; }
+            .search-box { width: 100%; }
+            .detail-header { flex-direction: column; gap: 12px; }
+            .image-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>化学实验记录本</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="搜索实验记录..." class="search-box">
+                <button onclick="showCreateForm()" class="btn-primary">+ 新建实验记录</button>
+            </div>
+        </header>
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalCount">0</span>
+                        <span class="stat-label">总记录</span>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h3>按项目筛选</h3>
+                    <div id="projectFilter" class="project-list"></div>
+                </div>
+            </aside>
+            <main class="content">
+                <div id="recordList" class="record-list"></div>
+                <div id="recordDetail" class="record-detail hidden"></div>
+                <div id="recordForm" class="record-form hidden">
+                    <h2 id="formTitle">新建实验记录</h2>
+                    <form id="experimentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>实验编号</label>
+                                <input type="text" id="title" required placeholder="例如：EXP-2024-001">
+                            </div>
+                            <div class="form-group">
+                                <label>所属项目</label>
+                                <input type="text" id="project" placeholder="例如：项目X-2024">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>实验目的</label>
+                            <textarea id="purpose" rows="2" placeholder="实验要达成的目标"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>实验日期</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>反应条件</label>
+                            <div class="reagent-table-wrapper">
+                                <table class="reagent-table" id="reagentTable">
+                                    <thead>
+                                        <tr>
+                                            <th>名称</th><th>用途</th><th>CAS号</th><th>批号</th>
+                                            <th>分子量</th><th>当量</th><th>投料量</th><th>来源</th><th>备注</th><th style="width:40px"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reagentTableBody">
+                                        <tr class="reagent-row">
+                                            <td><input type="text" class="reagent-name" placeholder="名称"></td>
+                                            <td><input type="text" class="reagent-use" placeholder="底物/试剂/溶剂"></td>
+                                            <td><input type="text" class="reagent-cas" placeholder="CAS号"></td>
+                                            <td><input type="text" class="reagent-batch" placeholder="批号"></td>
+                                            <td><input type="text" class="reagent-mw" placeholder="g/mol"></td>
+                                            <td><input type="text" class="reagent-eq" placeholder="eq"></td>
+                                            <td><input type="text" class="reagent-amount" placeholder="mg/mL"></td>
+                                            <td><input type="text" class="reagent-source" placeholder="来源"></td>
+                                            <td><input type="text" class="reagent-note" placeholder="备注"></td>
+                                            <td><button type="button" class="btn-del-row" onclick="deleteReagentRow(this)">×</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <button type="button" class="btn-add-row" onclick="addReagentRow()">+ 添加一行</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>实验步骤与现象</label>
+                            <div class="step-table-wrapper">
+                                <table class="step-table" id="stepTable">
+                                    <thead>
+                                        <tr><th>步骤</th><th>操作内容</th><th>观察现象</th><th style="width:40px"></th></tr>
+                                    </thead>
+                                    <tbody id="stepTableBody">
+                                        <tr class="step-row">
+                                            <td><input type="text" class="step-num" placeholder="1"></td>
+                                            <td><input type="text" class="step-action" placeholder="操作"></td>
+                                            <td><input type="text" class="step-observation" placeholder="观察到的现象"></td>
+                                            <td><button type="button" class="btn-del-row" onclick="deleteStepRow(this)">×</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <button type="button" class="btn-add-row" onclick="addStepRow()">+ 添加步骤</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>结果与分析</label>
+                            <textarea id="results" rows="3" placeholder="产率、纯度、结论"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>备注</label>
+                            <textarea id="notes" rows="2" placeholder="任何额外信息"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">保存</button>
+                            <button type="button" onclick="hideForm()" class="btn-secondary">取消</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        let allRecords = [];
+        let currentRecordId = null;
+        let editingRecordId = null;
+
+        const STORAGE_KEY = 'chemistry_lab_records';
+
+        function loadFromStorage() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveToStorage(records) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2, 9);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];
+            loadRecords();
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchRecords(e.target.value);
+            });
+            document.getElementById('experimentForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveRecord();
+            });
+        });
+
+        function loadRecords() {
+            allRecords = loadFromStorage();
+            displayRecordList(allRecords);
+            updateStats(allRecords);
+            updateProjectFilter(allRecords);
+        }
+
+        function displayRecordList(records) {
+            const list = document.getElementById('recordList');
+            if (records.length === 0) {
+                list.innerHTML = '<div class="empty-state">暂无实验记录，点击右上角新建</div>';
+                return;
+            }
+            list.innerHTML = records.map(r => `
+                <div class="record-card" onclick="showRecordDetail('${r.id}')">
+                    <div class="record-header">
+                        <h3 class="record-title">${escapeHtml(r.title)}</h3>
+                        <span class="record-date">${r.date}</span>
+                    </div>
+                    <div class="record-meta">
+                        ${r.project ? `<span class="project-tag">${escapeHtml(r.project)}</span>` : ''}
+                        <span class="file-count">${r.attachments ? r.attachments.length : 0} 附件</span>
+                    </div>
+                    <div class="record-preview">
+                        ${r.purpose ? `<div class="preview-line">${escapeHtml(r.purpose.substring(0, 100))}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats(records) {
+            document.getElementById('totalCount').textContent = records.length;
+        }
+
+        function updateProjectFilter(records) {
+            const projects = [...new Set(records.map(r => r.project).filter(Boolean))];
+            const filter = document.getElementById('projectFilter');
+            if (projects.length === 0) {
+                filter.innerHTML = '<div class="no-projects">暂无项目</div>';
+                return;
+            }
+            filter.innerHTML = projects.map(p => `
+                <div class="project-item" onclick="filterByProject('${escapeHtml(p)}')">${escapeHtml(p)}</div>
+            `).join('');
+        }
+
+        function filterByProject(project) {
+            const filtered = allRecords.filter(r => r.project === project);
+            displayRecordList(filtered);
+        }
+
+        function showCreateForm() {
+            editingRecordId = null;
+            document.getElementById('formTitle').textContent = '新建实验记录';
+            document.getElementById('experimentForm').reset();
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];
+            loadReagentTable([]);
+            loadStepTable([]);
+            document.getElementById('recordList').classList.add('hidden');
+            document.getElementById('recordDetail').classList.add('hidden');
+            document.getElementById('recordForm').classList.remove('hidden');
+        }
+
+        function showEditForm(id) {
+            editingRecordId = id;
+            const record = allRecords.find(r => r.id === id);
+            if (!record) return;
+            document.getElementById('formTitle').textContent = '编辑实验记录';
+            document.getElementById('title').value = record.title || '';
+            document.getElementById('purpose').value = record.purpose || '';
+            document.getElementById('project').value = record.project || '';
+            document.getElementById('date').value = record.date || '';
+            loadReagentTable(record.reagents || []);
+            loadStepTable(record.steps || []);
+            document.getElementById('results').value = record.results || '';
+            document.getElementById('notes').value = record.notes || '';
+            document.getElementById('recordList').classList.add('hidden');
+            document.getElementById('recordDetail').classList.add('hidden');
+            document.getElementById('recordForm').classList.remove('hidden');
+        }
+
+        function hideForm() {
+            document.getElementById('recordForm').classList.add('hidden');
+            document.getElementById('recordList').classList.remove('hidden');
+            editingRecordId = null;
+        }
+
+        function saveRecord() {
+            const reagents = collectReagentTable();
+            const steps = collectStepTable();
+            const data = {
+                title: document.getElementById('title').value,
+                purpose: document.getElementById('purpose').value,
+                project: document.getElementById('project').value,
+                date: document.getElementById('date').value,
+                reagents: reagents,
+                steps: steps,
+                results: document.getElementById('results').value,
+                notes: document.getElementById('notes').value,
+                attachments: []
+            };
+
+            if (editingRecordId) {
+                const idx = allRecords.findIndex(r => r.id === editingRecordId);
+                if (idx !== -1) {
+                    data.id = editingRecordId;
+                    data.attachments = allRecords[idx].attachments || [];
+                    data.created_at = allRecords[idx].created_at;
+                    data.updated_at = new Date().toISOString();
+                    allRecords[idx] = data;
+                }
+            } else {
+                data.id = generateId();
+                data.created_at = new Date().toISOString();
+                data.updated_at = data.created_at;
+                allRecords.unshift(data);
+                currentRecordId = data.id;
+            }
+
+            saveToStorage(allRecords);
+            loadRecords();
+            hideForm();
+            if (currentRecordId) showRecordDetail(currentRecordId);
+        }
+
+        function showRecordDetail(id) {
+            currentRecordId = id;
+            const record = allRecords.find(r => r.id === id);
+            if (!record) return;
+
+            const detail = document.getElementById('recordDetail');
+            detail.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-title-section">
+                        <h2>${escapeHtml(record.title)}</h2>
+                        <div class="detail-meta">
+                            <span class="detail-date">${record.date}</span>
+                            ${record.project ? `<span class="detail-project">${escapeHtml(record.project)}</span>` : ''}
+                        </div>
+                        ${record.purpose ? `<div class="detail-purpose">实验目的：${escapeHtml(record.purpose)}</div>` : ''}
+                    </div>
+                    <div class="detail-actions">
+                        <button onclick="showEditForm('${record.id}')" class="btn-secondary">编辑</button>
+                        <button onclick="deleteRecord('${record.id}')" class="btn-danger">删除</button>
+                        <button onclick="closeDetail()" class="btn-secondary">返回列表</button>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    ${record.purpose ? `
+                    <div class="detail-section">
+                        <h3>实验目的</h3>
+                        <div class="detail-text">${escapeHtml(record.purpose)}</div>
+                    </div>` : ''}
+                    <div class="detail-section">
+                        <h3>反应条件</h3>
+                        <div class="detail-reagent-table">${renderReagentTable(record.reagents)}</div>
+                    </div>
+                    <div class="detail-section">
+                        <h3>实验步骤与现象</h3>
+                        <div class="detail-step-table">${renderStepTable(record.steps)}</div>
+                    </div>
+                    <div class="detail-section">
+                        <h3>结果与分析</h3>
+                        <div class="detail-text">${formatText(record.results)}</div>
+                    </div>
+                    <div class="detail-section">
+                        <h3>备注</h3>
+                        <div class="detail-text">${formatText(record.notes)}</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('recordList').classList.add('hidden');
+            document.getElementById('recordForm').classList.add('hidden');
+            document.getElementById('recordDetail').classList.remove('hidden');
+        }
+
+        function closeDetail() {
+            document.getElementById('recordDetail').classList.add('hidden');
+            document.getElementById('recordList').classList.remove('hidden');
+            currentRecordId = null;
+        }
+
+        function deleteRecord(id) {
+            if (!confirm('确定删除这条实验记录？此操作不可恢复。')) return;
+            allRecords = allRecords.filter(r => r.id !== id);
+            saveToStorage(allRecords);
+            loadRecords();
+            closeDetail();
+        }
+
+        function searchRecords(query) {
+            if (!query) {
+                displayRecordList(allRecords);
+                return;
+            }
+            const q = query.toLowerCase();
+            const filtered = allRecords.filter(r => {
+                const text = [
+                    r.title, r.purpose, r.project, r.results, r.notes, r.date,
+                    ...(r.reagents || []).map(x => x.name),
+                    ...(r.steps || []).map(x => x.action + x.observation)
+                ].join(' ').toLowerCase();
+                return text.includes(q);
+            });
+            displayRecordList(filtered);
+        }
+
+        function formatText(text) {
+            if (!text) return '<em class="empty">无内容</em>';
+            return escapeHtml(text).replace(/\n/g, '<br>');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ===== Reagent Table =====
+        function addReagentRow() {
+            const tbody = document.getElementById('reagentTableBody');
+            const row = document.createElement('tr');
+            row.className = 'reagent-row';
+            row.innerHTML = `
+                <td><input type="text" class="reagent-name" placeholder="名称"></td>
+                <td><input type="text" class="reagent-use" placeholder="底物/试剂/溶剂"></td>
+                <td><input type="text" class="reagent-cas" placeholder="CAS号"></td>
+                <td><input type="text" class="reagent-batch" placeholder="批号"></td>
+                <td><input type="text" class="reagent-mw" placeholder="g/mol"></td>
+                <td><input type="text" class="reagent-eq" placeholder="eq"></td>
+                <td><input type="text" class="reagent-amount" placeholder="mg/mL"></td>
+                <td><input type="text" class="reagent-source" placeholder="来源"></td>
+                <td><input type="text" class="reagent-note" placeholder="备注"></td>
+                <td><button type="button" class="btn-del-row" onclick="deleteReagentRow(this)">×</button></td>
+            `;
+            tbody.appendChild(row);
+        }
+        function deleteReagentRow(btn) { btn.closest('tr').remove(); }
+        function collectReagentTable() {
+            const rows = document.querySelectorAll('#reagentTableBody .reagent-row');
+            const reagents = [];
+            rows.forEach(row => {
+                const name = row.querySelector('.reagent-name').value.trim();
+                if (!name) return;
+                reagents.push({
+                    name: name,
+                    use: row.querySelector('.reagent-use').value.trim(),
+                    cas: row.querySelector('.reagent-cas').value.trim(),
+                    batch: row.querySelector('.reagent-batch').value.trim(),
+                    mw: row.querySelector('.reagent-mw').value.trim(),
+                    eq: row.querySelector('.reagent-eq').value.trim(),
+                    amount: row.querySelector('.reagent-amount').value.trim(),
+                    source: row.querySelector('.reagent-source').value.trim(),
+                    note: row.querySelector('.reagent-note').value.trim()
+                });
+            });
+            return reagents;
+        }
+        function loadReagentTable(reagents) {
+            const tbody = document.getElementById('reagentTableBody');
+            tbody.innerHTML = '';
+            if (reagents.length === 0) { addReagentRow(); return; }
+            reagents.forEach(r => {
+                const row = document.createElement('tr');
+                row.className = 'reagent-row';
+                row.innerHTML = `
+                    <td><input type="text" class="reagent-name" value="${escapeHtml(r.name || '')}" placeholder="名称"></td>
+                    <td><input type="text" class="reagent-use" value="${escapeHtml(r.use || '')}" placeholder="底物/试剂/溶剂"></td>
+                    <td><input type="text" class="reagent-cas" value="${escapeHtml(r.cas || '')}" placeholder="CAS号"></td>
+                    <td><input type="text" class="reagent-batch" value="${escapeHtml(r.batch || '')}" placeholder="批号"></td>
+                    <td><input type="text" class="reagent-mw" value="${escapeHtml(r.mw || '')}" placeholder="g/mol"></td>
+                    <td><input type="text" class="reagent-eq" value="${escapeHtml(r.eq || '')}" placeholder="eq"></td>
+                    <td><input type="text" class="reagent-amount" value="${escapeHtml(r.amount || '')}" placeholder="mg/mL"></td>
+                    <td><input type="text" class="reagent-source" value="${escapeHtml(r.source || '')}" placeholder="来源"></td>
+                    <td><input type="text" class="reagent-note" value="${escapeHtml(r.note || '')}" placeholder="备注"></td>
+                    <td><button type="button" class="btn-del-row" onclick="deleteReagentRow(this)">×</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        function renderReagentTable(reagents) {
+            if (!reagents || reagents.length === 0) return '<p class="empty">暂无试剂数据</p>';
+            return `
+                <table class="reagent-table-view">
+                    <thead><tr><th>名称</th><th>用途</th><th>CAS号</th><th>批号</th><th>分子量</th><th>当量</th><th>投料量</th><th>来源</th><th>备注</th></tr></thead>
+                    <tbody>${reagents.map(r => `<tr>
+                        <td>${escapeHtml(r.name || '')}</td><td>${escapeHtml(r.use || '')}</td><td>${escapeHtml(r.cas || '')}</td>
+                        <td>${escapeHtml(r.batch || '')}</td><td>${escapeHtml(r.mw || '')}</td><td>${escapeHtml(r.eq || '')}</td>
+                        <td>${escapeHtml(r.amount || '')}</td><td>${escapeHtml(r.source || '')}</td><td>${escapeHtml(r.note || '')}</td>
+                    </tr>`).join('')}</tbody>
+                </table>`;
+        }
+
+        // ===== Step Table =====
+        function addStepRow() {
+            const tbody = document.getElementById('stepTableBody');
+            const row = document.createElement('tr');
+            row.className = 'step-row';
+            row.innerHTML = `
+                <td><input type="text" class="step-num" placeholder="1"></td>
+                <td><input type="text" class="step-action" placeholder="操作"></td>
+                <td><input type="text" class="step-observation" placeholder="观察到的现象"></td>
+                <td><button type="button" class="btn-del-row" onclick="deleteStepRow(this)">×</button></td>
+            `;
+            tbody.appendChild(row);
+        }
+        function deleteStepRow(btn) { btn.closest('tr').remove(); }
+        function collectStepTable() {
+            const rows = document.querySelectorAll('#stepTableBody .step-row');
+            const steps = [];
+            rows.forEach(row => {
+                const num = row.querySelector('.step-num').value.trim();
+                const action = row.querySelector('.step-action').value.trim();
+                if (!num && !action) return;
+                steps.push({
+                    num: num,
+                    action: action,
+                    observation: row.querySelector('.step-observation').value.trim()
+                });
+            });
+            return steps;
+        }
+        function loadStepTable(steps) {
+            const tbody = document.getElementById('stepTableBody');
+            tbody.innerHTML = '';
+            if (steps.length === 0) { addStepRow(); return; }
+            steps.forEach(s => {
+                const row = document.createElement('tr');
+                row.className = 'step-row';
+                row.innerHTML = `
+                    <td><input type="text" class="step-num" value="${escapeHtml(s.num || '')}" placeholder="1"></td>
+                    <td><input type="text" class="step-action" value="${escapeHtml(s.action || '')}" placeholder="操作"></td>
+                    <td><input type="text" class="step-observation" value="${escapeHtml(s.observation || '')}" placeholder="观察到的现象"></td>
+                    <td><button type="button" class="btn-del-row" onclick="deleteStepRow(this)">×</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        function renderStepTable(steps) {
+            if (!steps || steps.length === 0) return '<p class="empty">暂无步骤数据</p>';
+            return `
+                <table class="step-table-view">
+                    <thead><tr><th>步骤</th><th>操作内容</th><th>观察现象</th></tr></thead>
+                    <tbody>${steps.map(s => `<tr>
+                        <td>${escapeHtml(s.num || '')}</td><td>${escapeHtml(s.action || '')}</td><td>${escapeHtml(s.observation || '')}</td>
+                    </tr>`).join('')}</tbody>
+                </table>`;
+        }
+    </script>
+</body>
+</html>

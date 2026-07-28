@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>2-取代-1,4-氧氮杂环庚烷合成方案</title>
+<style>
+  body {
+    font-family: "Times New Roman", "SimSun", serif;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 30px;
+    line-height: 1.7;
+    color: #222;
+  }
+  h1 {
+    text-align: center;
+    font-size: 22pt;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 12pt;
+    color: #555;
+    margin-bottom: 30px;
+  }
+  h2 {
+    font-size: 14pt;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 4px;
+    margin-top: 28px;
+  }
+  h3 {
+    font-size: 12pt;
+    margin-top: 20px;
+  }
+  .structure-box {
+    text-align: center;
+    margin: 16px 0;
+    padding: 12px;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+  }
+  .structure-box svg {
+    max-width: 100%;
+    height: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 10pt;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  th {
+    background: #f0f0f0;
+    font-weight: bold;
+  }
+  .reaction-arrow {
+    text-align: center;
+    font-size: 11pt;
+    color: #444;
+    margin: 8px 0;
+  }
+  .reaction-arrow .arrow {
+    font-size: 18pt;
+    color: #333;
+  }
+  .highlight {
+    background: #fff3cd;
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  .note {
+    background: #e8f4f8;
+    border-left: 4px solid #2196F3;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 10pt;
+  }
+  .yield {
+    color: #2e7d32;
+    font-weight: bold;
+  }
+  .danger {
+    color: #c62828;
+    font-weight: bold;
+  }
+  .footer {
+    text-align: center;
+    font-size: 9pt;
+    color: #888;
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>2-取代-1,4-氧氮杂环庚烷合成方案</h1>
+<div class="subtitle">基于 Boc 保护策略的分子内 Williamson 醚合成法<br>
+<small>作者：化学实验助手 xx &nbsp;|&nbsp; 日期：2026-06-22</small></div>
+
+<h2>一、目标化合物</h2>
+
+<div class="structure-box">
+  <svg width="280" height="200" viewBox="0 0 280 200">
+    <!-- 1,4-oxazepane ring -->
+    <!-- Center roughly at 140, 110 -->
+    <!-- Ring vertices for 7-membered ring, starting from O at top -->
+    <!-- Angles: O at 90°, then go clockwise -->
+    <!-- r = 70 -->
+    <!-- O (1): 90° -->
+    <!-- C2: 90-51.4 = 38.6° -->
+    <!-- C3: 38.6-51.4 = -12.8° -->
+    <!-- N4 (4): -12.8-51.4 = -64.2° -->
+    <!-- C5: -64.2-51.4 = -115.6° -->
+    <!-- C6: -115.6-51.4 = -167° -->
+    <!-- C7: -167-51.4 = -218.4° = 141.6° -->
+    
+    <!-- Coordinates (cx=140, cy=110, r=70) -->
+    <!-- O: 140, 40 -->
+    <!-- C2: 140+70*sin(38.6), 110-70*cos(38.6) = 140+43.6, 110-54.8 = 183.6, 55.2 -->
+    <!-- C3: 140+70*sin(-12.8), 110-70*cos(-12.8) = 140-15.5, 110-68.3 = 124.5, 41.7 -->
+    <!-- N4: 140+70*sin(-64.2), 110-70*cos(-64.2) = 140-63.0, 110-30.5 = 77, 79.5 -->
+    <!-- C5: 140+70*sin(-115.6), 110-70*cos(-115.6) = 140-63.0, 110+30.5 = 77, 140.5 -->
+    <!-- C6: 140+70*sin(-167), 110-70*cos(-167) = 140-15.5, 110+68.3 = 124.5, 178.3 -->
+    <!-- C7: 140+70*sin(141.6), 110-70*cos(141.6) = 140+43.6, 110+54.8 = 183.6, 164.8 -->
+    
+    <!-- Ring bonds -->
+    <line x1="140" y1="40" x2="183.6" y2="55.2" stroke="black" stroke-width="2"/>
+    <line x1="183.6" y1="55.2" x2="198" y2="55.2" stroke="black" stroke-width="2"/> <!-- R bond -->
+    <line x1="183.6" y1="55.2" x2="124.5" y2="41.7" stroke="black" stroke-width="2"/>
+    <line x1="124.5" y1="41.7" x2="77" y2="79.5" stroke="black" stroke-width="2"/>
+    <line x1="77" y1="79.5" x2="77" y2="140.5" stroke="black" stroke-width="2"/>
+    <line x1="77" y1="140.5" x2="124.5" y2="178.3" stroke="black" stroke-width="2"/>
+    <line x1="124.5" y1="178.3" x2="183.6" y2="164.8" stroke="black" stroke-width="2"/>
+    <line x1="183.6" y1="164.8" x2="140" y2="40" stroke="black" stroke-width="2"/>
+    
+    <!-- Atoms -->
+    <text x="132" y="35" font-family="Times" font-size="16" fill="red" font-weight="bold">O</text>
+    <text x="165" y="52" font-family="Times" font-size="14" fill="black">2</text>
+    <text x="202" y="60" font-family="Times" font-size="16" fill="black">R</text>
+    <text x="65" y="110" font-family="Times" font-size="16" fill="blue" font-weight="bold">N</text>
+    <text x="75" y="110" font-family="Times" font-size="12" fill="black">4</text>
+    <text x="115" y="38" font-family="Times" font-size="14" fill="black">3</text>
+    <text x="58" y="78" font-family="Times" font-size="14" fill="black">5</text>
+    <text x="58" y="148" font-family="Times" font-size="14" fill="black">6</text>
+    <text x="118" y="192" font-family="Times" font-size="14" fill="black">7</text>
+    
+    <!-- Stereo wedge for R (showing out of plane) -->
+    <polygon points="198,55.2 208,50 208,60" fill="black"/>
+    
+    <!-- Title -->
+    <text x="140" y="18" font-family="Times" font-size="13" fill="#333" text-anchor="middle" font-weight="bold">2-R-1,4-oxazepane</text>
+  </svg>
+</div>
+
+<p><b>结构特征：</b></p>
+<ul>
+  <li>七元饱和杂环（1,4-oxazepane 骨架）</li>
+  <li>2 位含手性中心（R 取代基）</li>
+  <li>氮原子位于 4 位，氧原子位于 1 位</li>
+</ul>
+
+<p><b>合成策略：</b>三步法（Boc 保护 → KOtBu 关环 → 酸性脱保护）</p>
+
+<h2>二、起始底物的制备</h2>
+
+<h3>底物 A 结构</h3>
+<div class="structure-box">
+  <svg width="520" height="90" viewBox="0 0 520 90">
+    <!-- HO-CH(R)-CH2-NH-CH2-CH2-CH2-Br -->
+    <text x="10" y="50" font-family="Times" font-size="16">HO</text>
+    <line x1="35" y1="45" x2="55" y2="45" stroke="black" stroke-width="2"/>
+    <text x="58" y="50" font-family="Times" font-size="16">CH</text>
+    <text x="78" y="42" font-family="Times" font-size="13">(R)</text>
+    <line x1="95" y1="45" x2="115" y2="45" stroke="black" stroke-width="2"/>
+    <text x="118" y="50" font-family="Times" font-size="16">CH</text>
+    <text x="138" y="57" font-family="Times" font-size="11">2</text>
+    <line x1="155" y1="45" x2="175" y2="45" stroke="black" stroke-width="2"/>
+    <text x="178" y="50" font-family="Times" font-size="16">NH</text>
+    <line x1="200" y1="45" x2="220" y2="45" stroke="black" stroke-width="2"/>
+    <text x="223" y="50" font-family="Times" font-size="16">CH</text>
+    <text x="243" y="57" font-family="Times" font-size="11">2</text>
+    <line x1="260" y1="45" x2="280" y2="45" stroke="black" stroke-width="2"/>
+    <text x="283" y="50" font-family="Times" font-size="16">CH</text>
+    <text x="303" y="57" font-family="Times" font-size="11">2</text>
+    <line x1="320" y1="45" x2="340" y2="45" stroke="black" stroke-width="2"/>
+    <text x="343" y="50" font-family="Times" font-size="16">CH</text>
+    <text x="363" y="57" font-family="Times" font-size="11">2</text>
+    <line x1="380" y1="45" x2="400" y2="45" stroke="black" stroke-width="2"/>
+    <text x="403" y="50" font-family="Times" font-size="16">Br</text>
+    <text x="440" y="50" font-family="Times" font-size="16" font-weight="bold" fill="#555">(A)</text>
+  </svg>
+</div>
+
+<h3>制备方法</h3>
+<table>
+  <tr><th>原料</th><th>用量/当量</th><th>备注</th></tr>
+  <tr><td>手性 2-氨基-1-丙醇（或对应手性 α-氨基醇）</td><td>5–10 当量（大过量）</td><td>提供手性中心</td></tr>
+  <tr><td>1,3-二溴丙烷</td><td>1.0 当量</td><td>缓慢滴加，注射泵控制</td></tr>
+  <tr><td>K₂CO₃ 或 Et₃N</td><td>2.0 当量</td><td>缚酸剂</td></tr>
+  <tr><td>溶剂</td><td>CH₃CN 或 DMF</td><td>—</td></tr>
+  <tr><td>温度</td><td>0 °C → 室温</td><td>—</td></tr>
+</table>
+
+<div class="note">
+  <b>关键原理：</b>始终维持二溴丙烷低浓度，优先与大量存在的伯胺反应，避免过度双烷基化。
+</div>
+
+<h2>三、Step 1：Boc 保护氨基</h2>
+
+<div class="structure-box">
+  <svg width="600" height="130" viewBox="0 0 600 130">
+    <!-- Substrate A -->
+    <text x="10" y="50" font-family="Times" font-size="14">HO</text>
+    <line x1="32" y1="45" x2="48" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="50" y="50" font-family="Times" font-size="14">CH</text>
+    <text x="67" y="43" font-family="Times" font-size="11">(R)</text>
+    <line x1="82" y1="45" x2="98" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="100" y="50" font-family="Times" font-size="14">CH</text>
+    <text x="117" y="57" font-family="Times" font-size="10">2</text>
+    <line x1="132" y1="45" x2="148" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="150" y="50" font-family="Times" font-size="14">NH</text>
+    <line x1="170" y1="45" x2="186" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="188" y="50" font-family="Times" font-size="14">CH</text>
+    <text x="205" y="57" font-family="Times" font-size="10">2</text>
+    <line x1="220" y1="45" x2="236" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="238" y="50" font-family="Times" font-size="14">CH</text>
+    <text x="255" y="57" font-family="Times" font-size="10">2</text>
+    <line x1="270" y1="45" x2="286" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="288" y="50" font-family="Times" font-size="14">CH</text>
+    <text x="305" y="57" font-family="Times" font-size="10">2</text>
+    <line x1="320" y1="45" x2="336" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="338" y="50" font-family="Times" font-size="14">Br</text>
+    <text x="370" y="50" font-family="Times" font-size="14" fill="#555">(A)</text>
+    
+    <!-- Arrow -->
+    <text x="400" y="42" font-family="Times" font-size="11" fill="#444">(Boc)₂O</text>
+    <text x="400" y="56" font-family="Times" font-size="11" fill="#444">NaHCO₃</text>
+    <text x="400" y="70" font-family="Times" font-size="11" fill="#444">MeCN/H₂O</text>
+    <line x1="400" y1="82" x2="480" y2="82" stroke="black" stroke-width="1.5"/>
+    <polygon points="480,82 475,78 475,86" fill="black"/>
+    
+    <!-- Product B -->
+    <text x="10" y="110" font-family="Times" font-size="14">HO</text>
+    <line x1="32" y1="105" x2="48" y2="105" stroke="black" stroke-width="1.5"/>
+    <text x="50" y="110" font-family="Times" font-size="14">CH</text>
+    <text x="67" y="103" font-family="Times" font-size="11">(R)</text>
+    <line x1="82" y1="105" x2="98" y2="105" stroke="black" stroke-width="1.5"/>
+    <text x="100" y="110" font-family="Times" font-size="14">CH</text>
+    <text x="117" y="117" font-family="Times" font-size="10">2</text>
+    <line x1="132" y1="105" x2="148" y2="105" stroke="black" stroke-width="1.5"/>
+    <text x="150" y="110" font-family="Times" font-size="14">N</text>
+    <!-- Boc group -->
+    <line x1="162" y1="100" x2="162" y2="88" stroke="black" stroke-width="1.5"/>
+    <text x="154" y="84" font-family="Times" font-size="12">O</text>
+    <line x1="168" y1="100" x2="168" y2="88" stroke="black" stroke-width="1.5"/>
+    <text x="172" y="84" font-family="Times" font-size="12">C</text>
+    <line x1="180" y1="88" x2="190" y2="78" stroke="black" stroke-width="1.5"/>
+    <text x="192" y="78" font-family="Times" font-size="12">O</text>
+    <line x1="180" y1="88" x2="190" y2="98" stroke="black" stroke-width="1.5"/>
+    <text x="192" y="98" font-family="Times" font-size="12">C(CH₃)₃</text>
+    
+    <line x1="248" y1="105" x2="264" y2="105" stroke="black" stroke-width="1.5"/>
+    <text x="266" y="110" font-family="Times" font-size="14">CH</text>
+    <text x="283" y="117" font-family="Times" font-size="10">2</text>
+    <line x1="298" y1="105" x2="314" y2="105" stroke="black" stroke-width="1.5"/>
+    <text x="316" y="110" font-family="Times" font-size="14">CH</text>
+    <text x="333" y="117" font-family="Times" font-size="10">2</text>
+    <line x1="348" y1="105" x2="364" y2="105" stroke="black" stroke-width="1.5"/>
+    <text x="366" y="110" font-family="Times" font-size="14">CH</text>
+    <text x="383" y="117" font-family="Times" font-size="10">2</text>
+    <line x1="398" y1="105" x2="414" y2="105" stroke="black" stroke-width="1.5"/>
+    <text x="416" y="110" font-family="Times" font-size="14">Br</text>
+    <text x="450" y="110" font-family="Times" font-size="14" fill="#555">(B)</text>
+  </svg>
+</div>
+
+<h3>操作条件</h3>
+<table>
+  <tr><th>参数</th><th>条件</th></tr>
+  <tr><td>底物 (A)</td><td>1.0 当量</td></tr>
+  <tr><td>(Boc)₂O</td><td>1.2–1.5 当量</td></tr>
+  <tr><td>碱</td><td>NaHCO₃ (2.0 当量) 或 Et₃N (1.5 当量)</td></tr>
+  <tr><td>溶剂</td><td>MeCN/H₂O (4:1, v/v) 或 DCM</td></tr>
+  <tr><td>温度</td><td>0 °C → 室温</td></tr>
+  <tr><td>时间</td><td>2–4 小时</td></tr>
+</table>
+
+<div class="note">
+  <b>关键控制点：</b>不用强碱（NaH、NaOH），避免溴代烷发生消除或副反应。NaHCO₃ 水溶液体系最温和，反应结束直接分液，有机相干燥浓缩即可。
+</div>
+
+<p><b>预期收率：</b><span class="yield">90–95%</span></p>
+
+<h2>四、Step 2：KOtBu 分子内关环（Williamson 醚合成）</h2>
+
+<div class="structure-box">
+  <svg width="400" height="200" viewBox="0 0 400 200">
+    <!-- Substrate B (linear form for clarity) -->
+    <text x="10" y="50" font-family="Times" font-size="14">HO</text>
+    <line x1="32" y1="45" x2="48" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="50" y="50" font-family="Times" font-size="14">CH</text>
+    <text x="67" y="43" font-family="Times" font-size="11">(R)</text>
+    <line x1="82" y1="45" x2="98" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="100" y="50" font-family="Times" font-size="14">CH₂</text>
+    <line x1="125" y1="45" x2="141" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="143" y="50" font-family="Times" font-size="14">N</text>
+    <!-- Boc -->
+    <line x1="155" y1="40" x2="155" y2="28" stroke="black" stroke-width="1.5"/>
+    <text x="147" y="24" font-family="Times" font-size="11">O</text>
+    <line x1="161" y1="40" x2="161" y2="28" stroke="black" stroke-width="1.5"/>
+    <text x="165" y="24" font-family="Times" font-size="11">C</text>
+    <line x1="172" y1="28" x2="182" y2="18" stroke="black" stroke-width="1.5"/>
+    <text x="184" y="18" font-family="Times" font-size="11">O</text>
+    <line x1="172" y1="28" x2="182" y2="38" stroke="black" stroke-width="1.5"/>
+    <text x="184" y="38" font-family="Times" font-size="11">C(CH₃)₃</text>
+    
+    <line x1="242" y1="45" x2="258" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="260" y="50" font-family="Times" font-size="14">CH₂</text>
+    <line x1="285" y1="45" x2="301" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="303" y="50" font-family="Times" font-size="14">CH₂</text>
+    <line x1="328" y1="45" x2="344" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="346" y="50" font-family="Times" font-size="14">CH₂</text>
+    <line x1="371" y1="45" x2="387" y2="45" stroke="black" stroke-width="1.5"/>
+    <text x="389" y="50" font-family="Times" font-size="14">Br</text>
+    <text x="10" y="65" font-family="Times" font-size="12" fill="#555">(B)</text>
+    
+    <!-- Arrow -->
+    <text x="150" y="82" font-family="Times" font-size="11" fill="#444">KOtBu (1.5 eq)</text>
+    <text x="150" y="96" font-family="Times" font-size="11" fill="#444">THF, &lt;0.02 M</text>
+    <line x1="50" y1="108" x2="350" y2="108" stroke="black" stroke-width="1.5"/>
+    <polygon points="350,108 345,104 345,112" fill="black"/>
+    
+    <!-- Product C: 1,4-oxazepane-N-Boc -->
+    <!-- Ring centered lower -->
+    <line x1="200" y1="125" x2="200" y2="140" stroke="black" stroke-width="1.5"/>
+    <text x="192" y="122" font-family="Times" font-size="12" fill="red" font-weight="bold">O</text>
+    <!-- C2 with R -->
+    <line x1="200" y1="140" x2="225" y2="152" stroke="black" stroke-width="1.5"/>
+    <text x="228" y="156" font-family="Times" font-size="12">R</text>
+    <line x1="225" y1="152" x2="250" y2="140" stroke="black" stroke-width="1.5"/>
+    <!-- C3 -->
+    <line x1="250" y1="140" x2="250" y2="165" stroke="black" stroke-width="1.5"/>
+    <!-- N4 with Boc -->
+    <text x="238" y="178" font-family="Times" font-size="12" fill="blue" font-weight="bold">N</text>
+    <!-- Boc on N -->
+    <line x1="250" y1="178" x2="265" y2="178" stroke="black" stroke-width="1.5"/>
+    <text x="268" y="182" font-family="Times" font-size="10">Boc</text>
+    <!-- C5-C7 completing ring -->
+    <line x1="250" y1="165" x2="225" y2="178" stroke="black" stroke-width="1.5"/>
+    <line x1="225" y1="178" x2="200" y2="165" stroke="black" stroke-width="1.5"/>
+    <line x1="200" y1="165" x2="200" y2="140" stroke="black" stroke-width="1.5"/>
+    
+    <!-- This is a rough 7-membered ring representation - let me redraw more carefully -->
+    <!-- Actually let me use a better layout -->
+  </svg>
+</div>
+
+<!-- Let me redo the ring structure more carefully in a separate SVG -->
+<div class="structure-box">
+  <svg width="320" height="180" viewBox="0 0 320 180">
+    <!-- Better 1,4-oxazepane-N-Boc ring -->
+    <!-- Ring vertices -->
+    <!-- O1 at top, then C2, C3, N4, C5, C6, C7 -->
+    <!-- Using a more regular heptagon -->
+    
+    <!-- O1 (top) -->
+    <text x="155" y="28" font-family="Times" font-size="16" fill="red" font-weight="bold">O</text>
+    <!-- O1-C2 bond -->
+    <line x1="160" y1="32" x2="195" y2="55" stroke="black" stroke-width="2"/>
+    <!-- C2 -->
+    <circle cx="200" cy="58" r="2" fill="black"/>
+    <!-- C2-R bond (wedge) -->
+    <line x1="205" y1="55" x2="235" y2="38" stroke="black" stroke-width="2"/>
+    <text x="238" y="35" font-family="Times" font-size="15">R</text>
+    <!-- C2-C3 bond -->
+    <line x1="205" y1="62" x2="195" y2="95" stroke="black" stroke-width="2"/>
+    <!-- C3 -->
+    <circle cx="192" cy="100" r="2" fill="black"/>
+    <!-- C3-N4 bond -->
+    <line x1="187" y1="103" x2="155" y2="118" stroke="black" stroke-width="2"/>
+    <!-- N4 -->
+    <text x="140" y="125" font-family="Times" font-size="16" fill="blue" font-weight="bold">N</text>
+    <!-- N4-Boc -->
+    <line x1="145" y1="130" x2="145" y2="150" stroke="black" stroke-width="2"/>
+    <text x="132" y="162" font-family="Times" font-size="12">Boc</text>
+    <!-- N4-C5 bond -->
+    <line x1="138" y1="120" x2="105" y2="105" stroke="black" stroke-width="2"/>
+    <!-- C5 -->
+    <circle cx="100" cy="100" r="2" fill="black"/>
+    <!-- C5-C6 bond -->
+    <line x1="95" y1="95" x2="85" y2="62" stroke="black" stroke-width="2"/>
+    <!-- C6 -->
+    <circle cx="82" cy="58" r="2" fill="black"/>
+    <!-- C6-C7 bond -->
+    <line x1="87" y1="55" x2="120" y2="38" stroke="black" stroke-width="2"/>
+    <!-- C7 -->
+    <circle cx="125" cy="35" r="2" fill="black"/>
+    <!-- C7-O1 bond -->
+    <line x1="130" y1="32" x2="155" y2="32" stroke="black" stroke-width="2"/>
+    
+    <!-- Number labels -->
+    <text x="210" y="70" font-family="Times" font-size="11" fill="#666">2</text>
+    <text x="200" y="110" font-family="Times" font-size="11" fill="#666">3</text>
+    <text x="125" y="110" font-family="Times" font-size="11" fill="#666">4</text>
+    <text x="85" y="115" font-family="Times" font-size="11" fill="#666">5</text>
+    <text x="65" y="58" font-family="Times" font-size="11" fill="#666">6</text>
+    <text x="115" y="22" font-family="Times" font-size="11" fill="#666">7</text>
+    <text x="160" y="22" font-family="Times" font-size="11" fill="#666">1</text>
+    
+    <text x="160" y="175" font-family="Times" font-size="13" fill="#555" text-anchor="middle">1,4-oxazepane-N-Boc  (C)</text>
+  </svg>
+</div>
+
+<h3>操作条件</h3>
+<table>
+  <tr><th>参数</th><th>条件</th></tr>
+  <tr><td>底物 (B)</td><td>1.0 当量</td></tr>
+  <tr><td>KOtBu</td><td>1.5 当量</td></tr>
+  <tr><td>溶剂</td><td>无水 THF</td></tr>
+  <tr><td><span class="highlight">底物浓度</span></td><td><span class="danger">0.005–0.01 M（高稀释，强制要求）</span></td></tr>
+  <tr><td>温度</td><td>0 °C 加碱，升至室温或 50–60 °C</td></tr>
+  <tr><td>时间</td><td>2–6 小时</td></tr>
+</table>
+
+<div class="note">
+  <b>浓度控制是最关键因素：</b>必须 &lt; 0.02 M，否则分子间醚化占主导。若不方便大量溶剂，可用注射泵将底物 (B) 的 THF 溶液（0.1 M）缓慢滴加到 0 °C 的 KOtBu/THF 中。
+</div>
+
+<h3>副产物监控</h3>
+<table>
+  <tr><th>副产物</th><th>来源</th><th>极性特征</th></tr>
+  <tr><td>消除产物（烯丙基醚）</td><td>E2 消除 HBr</td><td>略低于目标产物</td></tr>
+  <tr><td>分子间二聚</td><td>浓度过高导致</td><td>略高于目标产物</td></tr>
+</table>
+
+<p><b>预期收率：</b><span class="yield">55–70%</span>（七元环本身熵减大，此收率属正常范围）</p>
+
+<h2>五、Step 3：Boc 脱保护</h2>
+
+<div class="structure-box">
+  <svg width="320" height="180" viewBox="0 0 320 180">
+    <!-- 1,4-oxazepane-N-Boc -->
+    <text x="155" y="28" font-family="Times" font-size="16" fill="red" font-weight="bold">O</text>
+    <line x1="160" y1="32" x2="195" y2="55" stroke="black" stroke-width="2"/>
+    <circle cx="200" cy="58" r="2" fill="black"/>
+    <line x1="205" y1="55" x2="235" y2="38" stroke="black" stroke-width="2"/>
+    <text x="238" y="35" font-family="Times" font-size="15">R</text>
+    <line x1="205" y1="62" x2="195" y2="95" stroke="black" stroke-width="2"/>
+    <circle cx="192" cy="100" r="2" fill="black"/>
+    <line x1="187" y1="103" x2="155" y2="118" stroke="black" stroke-width="2"/>
+    <text x="140" y="125" font-family="Times" font-size="16" fill="blue" font-weight="bold">N</text>
+    <line x1="145" y1="130" x2="145" y2="150" stroke="black" stroke-width="2"/>
+    <text x="132" y="162" font-family="Times" font-size="12">Boc</text>
+    <line x1="138" y1="120" x2="105" y2="105" stroke="black" stroke-width="2"/>
+    <circle cx="100" cy="100" r="2" fill="black"/>
+    <line x1="95" y1="95" x2="85" y2="62" stroke="black" stroke-width="2"/>
+    <circle cx="82" cy="58" r="2" fill="black"/>
+    <line x1="87" y1="55" x2="120" y2="38" stroke="black" stroke-width="2"/>
+    <circle cx="125" cy="35" r="2" fill="black"/>
+    <line x1="130" y1="32" x2="155" y2="32" stroke="black" stroke-width="2"/>
+    <text x="10" y="85" font-family="Times" font-size="12" fill="#555">(C)</text>
+  </svg>
+</div>
+
+<div class="reaction-arrow">
+  TFA/DCM (1:1) 或 4 M HCl/dioxane<br>
+  <span class="arrow">↓</span><br>
+  0 °C → 室温，30 min – 3 h
+</div>
+
+<div class="structure-box">
+  <svg width="320" height="180" viewBox="0 0 320 180">
+    <!-- 2-R-1,4-oxazepane (free amine) -->
+    <text x="155" y="28" font-family="Times" font-size="16" fill="red" font-weight="bold">O</text>
+    <line x1="160" y1="32" x2="195" y2="55" stroke="black" stroke-width="2"/>
+    <circle cx="200" cy="58" r="2" fill="black"/>
+    <line x1="205" y1="55" x2="235" y2="38" stroke="black" stroke-width="2"/>
+    <text x="238" y="35" font-family="Times" font-size="15">R</text>
+    <line x1="205" y1="62" x2="195" y2="95" stroke="black" stroke-width="2"/>
+    <circle cx="192" cy="100" r="2" fill="black"/>
+    <line x1="187" y1="103" x2="155" y2="118" stroke="black" stroke-width="2"/>
+    <text x="135" y="125" font-family="Times" font-size="16" fill="blue" font-weight="bold">NH</text>
+    <line x1="138" y1="120" x2="105" y2="105" stroke="black" stroke-width="2"/>
+    <circle cx="100" cy="100" r="2" fill="black"/>
+    <line x1="95" y1="95" x2="85" y2="62" stroke="black" stroke-width="2"/>
+    <circle cx="82" cy="58" r="2" fill="black"/>
+    <line x1="87" y1="55" x2="120" y2="38" stroke="black" stroke-width="2"/>
+    <circle cx="125" cy="35" r="2" fill="black"/>
+    <line x1="130" y1="32" x2="155" y2="32" stroke="black" stroke-width="2"/>
+    
+    <text x="160" y="160" font-family="Times" font-size="13" fill="#555" text-anchor="middle">2-R-1,4-oxazepane（游离胺）</text>
+  </svg>
+</div>
+
+<h3>操作条件</h3>
+<table>
+  <tr><th>参数</th><th>条件</th></tr>
+  <tr><td>底物 (C)</td><td>1.0 当量</td></tr>
+  <tr><td>脱保护试剂</td><td>4 M HCl/dioxane（5–10 当量）或 TFA/DCM (1:1)</td></tr>
+  <tr><td>温度</td><td>0 °C → 室温</td></tr>
+  <tr><td>时间</td><td>1–3 小时（HCl）；30 分钟–1 小时（TFA）</td></tr>
+</table>
+
+<div class="note">
+  <b>后处理要点：</b>反应结束后浓缩，加 Et₂O 或 EtOAc，用饱和 Na₂CO₃ 或 NaOH 调 pH &gt; 10，有机相萃取干燥。若产物水溶性大，用饱和 NaHCO₃ 洗至中性后快速柱层析。
+</div>
+
+<p><b>预期收率：</b><span class="yield">90–95%</span></p>
+
+<h2>六、总路线汇总</h2>
+
+<table>
+  <tr><th>步骤</th><th>反应</th><th>关键试剂/条件</th><th>收率</th></tr>
+  <tr><td>Step 1</td><td>Boc 保护</td><td>(Boc)₂O, NaHCO₃, MeCN/H₂O</td><td class="yield">90–95%</td></tr>
+  <tr><td>Step 2</td><td>分子内 Williamson 醚合成</td><td>KOtBu (1.5 eq), THF, &lt;0.02 M</td><td class="yield">55–70%</td></tr>
+  <tr><td>Step 3</td><td>Boc 脱保护</td><td>TFA/DCM 或 HCl/dioxane</td><td class="yield">90–95%</td></tr>
+  <tr><td colspan="3"><b>三步总收率</b></td><td class="yield"><b>45–60%</b></td></tr>
+</table>
+
+<h2>七、条件对比：Boc/KOtBu vs NaH 路线</h2>
+
+<table>
+  <tr><th>项目</th><th>NaH 路线（游离胺）</th><th>Boc/KOtBu 路线</th></tr>
+  <tr><td>操作安全</td><td>需无水无氧，NaH 易燃</td><td>KOtBu 稳定，常规操作</td></tr>
+  <tr><td>步骤数</td><td>一步关环</td><td>三步</td></tr>
+  <tr><td>总收率</td><td>可能略高（省了两步损耗）</td><td>略低，但可预测</td></tr>
+  <tr><td>放大友好度</td><td>一般（NaH 放热）</td><td>好（KTBu 安全可控）</td></tr>
+  <tr><td>官能团兼容性</td><td>苛刻</td><td>温和（对酯、酰胺等更友好）</td></tr>
+</table>
+
+<div class="note">
+  <b>结论：</b>若后续还要在 R 位或环上引入其他敏感基团（酯、缩醛、硅醚等），<b>Boc 路线是更稳妥的起手式</b>。
+</div>
+
+<h2>八、立体化学说明</h2>
+
+<ul>
+  <li>起始原料为 <b>手性 2-氨基-1-丙醇</b>（或对应手性 α-氨基醇）</li>
+  <li>2 位手性中心在 <b>Step 1 和 Step 2 中完全保留</b></li>
+  <li>SN2 反应发生在链的远端（CH₂-Br），不涉及手性中心</li>
+  <li>最终产物构型与起始原料一致</li>
+</ul>
+
+<h2>九、试剂清单</h2>
+
+<table>
+  <tr><th>试剂</th><th>用途</th><th>备注</th></tr>
+  <tr><td>手性 2-氨基-1-丙醇</td><td>起始原料</td><td>或对应手性 α-氨基醇</td></tr>
+  <tr><td>1,3-二溴丙烷</td><td>烷基化试剂</td><td>控制 1:1 当量</td></tr>
+  <tr><td>(Boc)₂O</td><td>胺保护</td><td>1.2–1.5 当量</td></tr>
+  <tr><td>NaHCO₃</td><td>缚酸剂</td><td>温和</td></tr>
+  <tr><td>KOtBu</td><td>关环碱</td><td>1.5 当量</td></tr>
+  <tr><td>无水 THF</td><td>关环溶剂</td><td>需干燥</td></tr>
+  <tr><td>TFA 或 4 M HCl/dioxane</td><td>脱保护</td><td>室温即可</td></tr>
+  <tr><td>EtOAc / hexanes</td><td>柱层析</td><td>梯度洗脱</td></tr>
+</table>
+
+<div class="footer">
+  文档生成时间：2026-06-22 | 合成方案基于 Boc 保护策略的分子内 Williamson 醚合成法
+</div>
+
+</body>
+</html>

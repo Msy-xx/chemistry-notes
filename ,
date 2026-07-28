@@ -1,0 +1,24 @@
+: "检查 PDF 更新触发文件"
+
+TRIGGER_FILE="/tmp/pdf_update_trigger"
+PDF_FILE="/root/.openclaw/workspace/xx的化学工作空间.pdf"
+
+if [ -f "$TRIGGER_FILE" ]; then
+    echo "检测到 PDF 更新触发文件"
+    
+    if [ -f "$PDF_FILE" ]; then
+        echo "PDF 文件存在，准备发送..."
+        # 发送 PDF 文件给用户
+        openclaw message send --file "$PDF_FILE" --text "📄 PDF已更新"
+        echo "PDF 已发送"
+    else
+        echo "警告: PDF 文件不存在: $PDF_FILE"
+    fi
+    
+    # 删除触发文件
+    rm -f "$TRIGGER_FILE"
+    echo "触发文件已删除"
+else
+    echo "触发文件不存在，跳过"
+    exit 0
+fi
